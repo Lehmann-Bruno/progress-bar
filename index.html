@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Progresso até 07/02/2026</title>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #0b0c10;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: #e6e6e6;
+    }
+
+    .wrap {
+      width: min(720px, 90%);
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      opacity: 0.9;
+    }
+
+    .bar {
+      position: relative;
+      height: 22px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+
+    .fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #22c55e, #60a5fa, #a78bfa);
+      transition: width 300ms ease;
+    }
+
+    .label {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 12px;
+      font-weight: 600;
+      pointer-events: none;
+      user-select: none;
+      opacity: 0.9;
+    }
+
+    .left { left: 10px; }
+    .right { right: 10px; }
+
+    .center {
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(0,0,0,0.35);
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.2);
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <h1>Progresso até 07/02/2026</h1>
+
+    <div class="bar">
+      <div class="fill" id="fill"></div>
+
+      <div class="label left">0%</div>
+      <div class="label center" id="current">0.00%</div>
+      <div class="label right">100%</div>
+    </div>
+  </div>
+
+  <script>
+    // Target: 07/02/2026 15:00 (UTC-3)
+    const TARGET = new Date("2026-02-07T15:00:00-03:00");
+
+    function clamp(value, min, max) {
+      return Math.min(max, Math.max(min, value));
+    }
+
+    function startOfToday() {
+      const d = new Date();
+      d.setHours(0, 0, 0, 0);
+      return d;
+    }
+
+    const fill = document.getElementById("fill");
+    const current = document.getElementById("current");
+
+    function update() {
+      const now = new Date();
+      const start = startOfToday();
+
+      const total = TARGET - start;
+      const elapsed = now - start;
+
+      const progress = total <= 0
+        ? 100
+        : clamp((elapsed / total) * 100, 0, 100);
+
+      fill.style.width = progress + "%";
+      current.textContent = progress.toFixed(2) + "%";
+    }
+
+    update();
+    setInterval(update, 1000);
+  </script>
+</body>
+</html>
